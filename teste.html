@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Clipboard</title>
+</head>
+<body>
+  <h1>Clipboard Demo</h1>
+  
+  <button id="pasteBtn">Mostrar conteúdo do Clipboard</button>
+  <p id="output"></p>
+  
+  <script>
+    document.getElementById("pasteBtn").addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById("output").textContent = "Clipboard: " + text;
+      } catch (err) {
+        console.error("Erro ao ler clipboard:", err);
+      }
+    });
+  </script>
+</body>
+</html>
